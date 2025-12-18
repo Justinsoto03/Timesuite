@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Time Suit</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <header class="top-header">
+    <div class="logo-box">
+      <img 
+        src="https://i.pinimg.com/736x/82/42/fd/8242fdcf0f464b712981696329b8c2d0.jpg"
+        alt="Time Suit Logo"
+        class="logo-img"
+      >
+    </div>
+    <div class="header-info">
+      <h1>Time Suit</h1>
+      <span>Organiza tu tiempo y tu hogar</span>
+    </div>
+  </header>
+
+  <main class="screens">
+
+    <!-- LOGIN -->
+    <section id="login" class="screen active">
+      <div class="card">
+        <h2>Bienvenido</h2>
+        <p>Ingresa tu nombre de usuario</p>
+        <input id="usernameInput" placeholder="Nombre de usuario">
+        <button onclick="login()">Entrar</button>
+        <p id="loginError" class="error">Usuario incorrecto</p>
+      </div>
+    </section>
+
+    <!-- HOME -->
+    <section id="home" class="screen">
+      <div class="card">
+        <h3>Resumen semanal</h3>
+        <input id="taskInput" placeholder="Nueva tarea">
+        <button onclick="addTask()">Agregar</button>
+        <ul id="taskList"></ul>
+      </div>
+
+      <div class="quick-cards">
+        <div class="quick-card" onclick="go('inventory')">
+          <h4>Alacena</h4>
+          <p>Gestiona tus alimentos</p>
+        </div>
+        <div class="quick-card" onclick="go('calendar')">
+          <h4>Calendario</h4>
+          <p>Fechas importantes</p>
+        </div>
+        <div class="quick-card" onclick="go('game')">
+          <h4>Juego</h4>
+          <p>Relájate un momento</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INVENTORY -->
+    <section id="inventory" class="screen">
+      <header class="screen-header">
+        <button onclick="go('home')">←</button>
+        <h2>Alacena</h2>
+      </header>
+
+      <div class="card">
+        <input id="itemInput" placeholder="Producto">
+        <select id="categoryInput">
+          <option value="embutidos">Embutidos</option>
+          <option value="lacteos">Lácteos</option>
+          <option value="carnes">Carnes</option>
+          <option value="verduras">Verduras</option>
+        </select>
+        <button onclick="addItem()">Agregar</button>
+      </div>
+
+      <div class="card"><h3>Embutidos</h3><ul id="embutidos"></ul></div>
+      <div class="card"><h3>Lácteos</h3><ul id="lacteos"></ul></div>
+      <div class="card"><h3>Carnes</h3><ul id="carnes"></ul></div>
+      <div class="card"><h3>Verduras</h3><ul id="verduras"></ul></div>
+
+      <div class="card order-card">
+        <h3>¿Falta algo?</h3>
+        <div class="order-buttons">
+          <a class="rappi" href="https://www.rappi.com" target="_blank">Rappi</a>
+          <a class="pedidosya" href="https://www.pedidosya.com" target="_blank">PedidosYa</a>
+          <a class="ubereats" href="https://www.ubereats.com" target="_blank">Uber Eats</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALENDAR -->
+    <section id="calendar" class="screen">
+      <header class="screen-header">
+        <button onclick="go('home')">←</button>
+        <h2>Calendario</h2>
+      </header>
+
+      <div class="card">
+        <div class="calendar-header">
+          <button onclick="prevMonth()">‹</button>
+          <h3 id="monthYear"></h3>
+          <button onclick="nextMonth()">›</button>
+        </div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </div>
+
+      <div class="card">
+        <h3 id="selectedDateTitle">Eventos</h3>
+        <input id="eventInput" placeholder="Nuevo evento">
+        <button onclick="addCalendarEvent()">Agregar</button>
+        <ul id="eventList"></ul>
+      </div>
+    </section>
+
+    <!-- GAME -->
+    <section id="game" class="screen">
+  <header class="screen-header">
+    <button onclick="go('home')">←</button>
+    <h2>Atrapa el Tiempo</h2>
+  </header>
+
+  <div class="card game-card">
+    <p id="gameStatus">Toca iniciar para jugar</p>
+    <p id="timer">⏱️ 30s</p>
+    <p id="score">Puntaje: 0</p>
+
+    <div id="gameArea"></div>
+
+    <button onclick="startGame()">Iniciar juego</button>
+  </div>
+</section>
+
+
+  </main>
+
+  <nav class="bottom-nav">
+    <button onclick="go('home')">🏠</button>
+    <button onclick="go('inventory')">🧺</button>
+    <button onclick="go('calendar')">📅</button>
+    <button onclick="go('game')">🎮</button>
+  </nav>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
